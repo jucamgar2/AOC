@@ -31,4 +31,12 @@ public class Node {
     public String toString() {
         return value;
     }
+
+    public List<Node> getNeighbours(){
+        return this.edges.stream().map(Edge::getTo).toList();
+    }
+
+    public void removeEdge(Edge edge){
+        this.edges = this.edges.stream().filter(e-> !e.equals(edge)).toList();
+    }
 }

@@ -27,4 +27,21 @@ public class Edge {
     public String toString() {
         return from + " --(" + label + ")--> " + to;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Edge other)) {
+            return false;
+        }
+        return (from.equals(other.from) && to.equals(other.to)) || (from.equals(other.to) && to.equals(other.from));
+    }
+
+    @Override
+    public int hashCode() {
+        return from.hashCode() ^ to.hashCode();
+    }
+
 }

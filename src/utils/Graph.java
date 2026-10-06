@@ -3,10 +3,12 @@ package utils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 
@@ -146,6 +148,62 @@ public class Graph {
         }
         cache.put(curr, count);
         return count;
+    }
+
+    public List<Edge> findShortestPath(NodePair pair) {
+        Node from = pair.getFrom();
+        Node to = pair.getTo();
+        Queue<Node> queue = new LinkedList<>();
+        Set<Node> visited = new HashSet<>();
+        Map<Node, Node> previous = new HashMap<>();
+        queue.add(from);
+        visited.add(from);
+        while (!queue.isEmpty()) {
+            Node current = queue.poll();
+            if (current.equals(to)) {
+                return buildPath(from, to, previous);
+            }
+            for (Node neighbour : current.getNeighbours()) {
+                if (visited.contains(neighbour)) {
+                    continue;
+                }
+                visited.add(neighbour);
+                previous.put(neighbour, current);
+                queue.add(neighbour);
+            }
+        }
+        return Collections.emptyList();
+    }
+
+    private List<Edge> buildPath(Node from, Node to, Map<Node, Node> previous) {
+        List<Edge> path = new ArrayList<>();
+        Node current = to;
+        while (!current.equals(from)) {
+            Node previousNode = previous.get(current);
+            if (previousNode == null) {
+                return Collections.emptyList();
+            }
+            path.add(new Edge(previousNode, current, ""));
+            current = previousNode;
+        }
+        Collections.reverse(path);
+        return path;
+    }
+
+    public Set<Node> getConnectedNodes(Node start) {
+        Set<Node> visited = new HashSet<>();
+        Queue<Node> queue = new LinkedList<>();
+        queue.add(start);
+        visited.add(start);
+        while (!queue.isEmpty()) {
+            Node current = queue.poll();
+            for (Node neighbour : current.getNeighbours()) {
+                if (visited.add(neighbour)) {
+                    queue.add(neighbour);
+                }
+            }
+        }
+        return visited;
     }
 
 }
