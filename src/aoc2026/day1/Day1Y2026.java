@@ -20,7 +20,7 @@ public class Day1Y2026 {
 
     public static Day1Y2026 readDay1Data() {
         List<Integer> containersIds = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/TestDay1.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/Day1Data.txt"))) {
             br.lines().forEach(line->{
                 containersIds.add(Integer.valueOf(line));
             });
