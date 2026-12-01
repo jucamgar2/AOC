@@ -62,12 +62,14 @@ import aoc2025.day6.Day6Solution2025;
 import aoc2025.day7.Day7Solution2025;
 import aoc2025.day8.Day8Solution2025;
 import aoc2025.day9.Day9Solution2025;
+import aoc2026.day1.Day1Solution2026;
 
 public class App {
     public static void main(String[] args) throws Exception {
+        year2026();
         //year2025();
         //year2024();
-        year2023();
+        //year2023();
         //year2020();
     }
 
@@ -213,5 +215,11 @@ public class App {
         new Day11Solution2025().runDaySolution();
         System.out.println("--------------------------DAY 12--------------------------");
         new Day12Solution2025().runDaySolution();
+    }
+
+    public static void year2026() {
+        System.out.println("------------------------YEAR 2026------------------------");
+        System.out.println("--------------------------DAY 1--------------------------");
+        new Day1Solution2026().runDaySolution();
     }
 }
