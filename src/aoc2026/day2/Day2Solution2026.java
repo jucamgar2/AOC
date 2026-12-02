@@ -1,5 +1,6 @@
 package aoc2026.day2;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import structure.BaseDay;
@@ -22,8 +23,43 @@ public class Day2Solution2026 extends BaseDay{
 
     @Override
     protected void part1Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part1Solution'");
+        System.out.println("Solución: " + getDistanceToTravel((Day2Y2026) input));
+    }
+
+    private Long getDistanceToTravel(Day2Y2026 input) {
+        Long distance = 0l;
+        Map<String, Integer> distancesFromWaypoints = getDistancesFromWaypoints();
+        String instructions = input.getInstructions();
+        char c1 = 'r';
+        for(int i = 0; i < instructions.length(); i++) {
+            char c2 = instructions.charAt(i);
+            String key = c1 + "," + c2;
+            distance += distancesFromWaypoints.get(key);
+            c1 = c2;
+        }
+        return distance;
+    }
+
+    private Map<String, Integer> getDistancesFromWaypoints() {
+        Map<String, Integer> distances = new HashMap<>();
+        char[] chars = Day2Y2026.WAIPOINTS.toCharArray();
+        for(int i = 0; i < chars.length; i++) {
+            for(int j = 0; j < chars.length; j++) {
+                char c = chars[i];
+                char c2 = chars[j];
+                String key = c + "," + c2;
+                if(i == j) {
+                    distances.put(key, 6);
+                }else{
+                    if (i < j){
+                        distances.put(key, Math.abs(i-j));
+                    }else {
+                        distances.put(key, 6 - Math.abs(i-j));
+                    }
+                }
+            }
+        }
+        return distances;
     }
 
     @Override
