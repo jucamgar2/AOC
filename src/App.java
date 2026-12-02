@@ -63,6 +63,7 @@ import aoc2025.day7.Day7Solution2025;
 import aoc2025.day8.Day8Solution2025;
 import aoc2025.day9.Day9Solution2025;
 import aoc2026.day1.Day1Solution2026;
+import aoc2026.day2.Day2Solution2026;
 
 public class App {
     public static void main(String[] args) throws Exception {
@@ -221,5 +222,7 @@ public class App {
         System.out.println("------------------------YEAR 2026------------------------");
         System.out.println("--------------------------DAY 1--------------------------");
         new Day1Solution2026().runDaySolution();
+        System.out.println("--------------------------DAY 2--------------------------");
+        new Day2Solution2026().runDaySolution();
     }
 }
