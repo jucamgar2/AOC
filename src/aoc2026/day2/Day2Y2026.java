@@ -20,7 +20,7 @@ public class Day2Y2026 {
 
     public static Day2Y2026 readDay2Data() {
         StringBuilder instructions = new StringBuilder();
-        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/Day2Data.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/TestDay2.txt"))) {
             br.lines().forEach(line->{
                 instructions.append(line);
             });
