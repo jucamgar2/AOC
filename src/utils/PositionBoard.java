@@ -92,6 +92,14 @@ public class PositionBoard {
         return new PositionBoard(positions);
     }
 
+    public List<Position> getPositionsInLine(int i) {
+        return this.positions.stream().filter(pos->pos.getI()==i).toList();
+    }
+
+    public List<Position> getPositionsInColumn(int j){
+        return this.positions.stream().filter(pos->pos.getJ()==j).toList();
+    }
+
     public List<String> getLine(int i){
         return this.positions.stream().filter(pos->pos.getI()==i).map(Position::getValue).toList();
     }

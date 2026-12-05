@@ -4,7 +4,9 @@ import utils.PositionBoard;
 
 public class Day3Y2026 {
 
-    private PositionBoard map;
+    private final PositionBoard map;
+
+    protected static final String TREE = "#";
 
     public PositionBoard getMap() {
         return  this.map;
@@ -15,7 +17,7 @@ public class Day3Y2026 {
     }
 
     public static Day3Y2026 readDay3Data() {
-        return new Day3Y2026(PositionBoard.readPositionBoard("inputs/2026/TestDay3.txt"));
+        return new Day3Y2026(PositionBoard.readPositionBoard("inputs/2026/Day3Data.txt"));
     }
     
 }
