@@ -55,7 +55,6 @@ public class Day3Solution2026 extends BaseDay{
                         numOfSquares ++;
                     }
                 }
-
             }
         }
         return  numOfSquares;
@@ -63,8 +62,45 @@ public class Day3Solution2026 extends BaseDay{
 
     @Override
     protected void part2Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part2Solution'");
+        System.out.println("Solución: " + getFullNumOfSquares((Day3Y2026) input));
+    }
+
+    private Integer getFullNumOfSquares(Day3Y2026 input) {
+        Integer numOfSquares = 0;
+        List<Position> trees = input.getMap().getPositions().stream()
+                                .filter(x->x.getValue()
+                                .equals(Day3Y2026.TREE))
+                                .toList();
+        Integer numOfTrees = trees.size();
+        for(int i = 0; i < numOfTrees; i++) {
+            Position tree1 = trees.get(i);
+            for(int j = i + 1; j < numOfTrees; j++) {
+                Position tree2 = trees.get(j);
+                int dx = tree2.getI() - tree1.getI();
+                int dy = tree2.getJ() - tree1.getJ();
+                int row3 = tree1.getI() + tree2.getI() - dy;
+                int col3 = tree1.getJ() + tree2.getJ() + dx;
+                int row4 = tree1.getI() + tree2.getI() + dy;
+                int col4 = tree1.getJ() + tree2.getJ() - dx;
+                if (row3 % 2 != 0 || col3 % 2 != 0 ||
+                    row4 % 2 != 0 || col4 % 2 != 0) {
+                    continue;
+                }
+                row3 /= 2;
+                col3 /= 2;
+                row4 /= 2;
+                col4 /= 2;
+
+                Position p3 = input.getMap().getPosition(row3, col3);
+                Position p4 = input.getMap().getPosition(row4, col4);
+
+                if (p3 != null && p4 != null && p3.getValue().equals(Day3Y2026.TREE) &&
+                    p4.getValue().equals(Day3Y2026.TREE)) {
+                    numOfSquares++;
+                }
+            }
+        }
+        return numOfSquares/2;
     }
         
 }
