@@ -41,23 +41,33 @@ public class Day3Solution2026 extends BaseDay{
             if(treesInLine.size() < 2) {
                 continue;
             }
-            while(!treesInLine.isEmpty()) {
-                Position p = treesInLine.get(0);
-                treesInLine.remove(0);
-                for(Position p2: treesInLine) {
-                    int diffJ = p2.getJ() - p.getJ();
-                    Position p3 = map.getPosition(i+diffJ, p.getJ());
-                    if(p3 == null || !p3.getValue().equals(Day3Y2026.TREE)) {
-                        continue;
-                    }
-                    Position p4 = map.getPosition(i + diffJ, p2.getJ());
-                    if(p4 != null && p4.getValue().equals(Day3Y2026.TREE)) {
-                        numOfSquares ++;
-                    }
+            numOfSquares += getNumOfSquaresForLine(map, treesInLine, i);
+        }
+        return  numOfSquares;
+    }
+
+    private Integer getNumOfSquaresForLine(PositionBoard map, List<Position> treesInLine, int i) {
+        int squares = 0;
+        while (!treesInLine.isEmpty()) {
+            Position p = treesInLine.get(0);
+            treesInLine.remove(0);
+            for (Position p2 : treesInLine) {
+                int diffJ = p2.getJ() - p.getJ();
+                Position p3 = map.getPosition(i + diffJ, p.getJ());
+                if (!isATree(p3)) {
+                    continue;
+                }
+                Position p4 = map.getPosition(i + diffJ, p2.getJ());
+                if (isATree(p4)) {
+                    squares++;
                 }
             }
         }
-        return  numOfSquares;
+        return squares;
+    }
+
+    private boolean isATree(Position p) {
+        return p != null && p.getValue().equals(Day3Y2026.TREE);
     }
 
     @Override
@@ -90,10 +100,8 @@ public class Day3Solution2026 extends BaseDay{
                 col3 /= 2;
                 row4 /= 2;
                 col4 /= 2;
-
                 Position p3 = input.getMap().getPosition(row3, col3);
                 Position p4 = input.getMap().getPosition(row4, col4);
-
                 if (p3 != null && p4 != null && p3.getValue().equals(Day3Y2026.TREE) &&
                     p4.getValue().equals(Day3Y2026.TREE)) {
                     numOfSquares++;
