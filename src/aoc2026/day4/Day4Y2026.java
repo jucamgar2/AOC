@@ -18,6 +18,10 @@ public class Day4Y2026 {
         this.barcodes = barcodes;
     }
 
+    public String getFullBarcode() {
+        return String.join("", barcodes);
+    }
+
     public static  Day4Y2026 readDay4Data() {
         List<String> barcodes = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/TestDay4.txt"))) {

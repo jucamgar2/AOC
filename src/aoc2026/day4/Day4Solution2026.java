@@ -57,8 +57,17 @@ public class Day4Solution2026 extends BaseDay{
 
     @Override
     protected void part2Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part2Solution'");
+        System.out.println("Solución: " + getInstructionsForBigBarcode((Day4Y2026) input));
+    }
+
+    private Integer getInstructionsForBigBarcode(Day4Y2026 input) {
+        String barcode = input.getFullBarcode();
+        for(int length = 1; length < barcode.length(); length++) {
+            if(isValidLength(barcode, length)) {
+                return  length;
+            }
+        }
+        return 0;
     }
     
 }
