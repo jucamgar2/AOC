@@ -1,5 +1,9 @@
 package aoc2026.day5;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import structure.BaseDay;
 
 public class Day5Solution2026 extends BaseDay{
@@ -20,8 +24,38 @@ public class Day5Solution2026 extends BaseDay{
 
     @Override
     protected void part1Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part1Solution'");
+        System.out.println("Solución: " + getSumOfNumReachables((Day5Y2026) input));
+    }
+
+    private Long getSumOfNumReachables(Day5Y2026 input) {
+        return getNumReachables(input.getButtonOptions()).stream()
+                        .mapToLong(Long::longValue)
+                        .sum();
+    }
+
+    private Set<Long> getNumReachables(List<MicrowaveOperation> buttonOptions) {
+        Set<Long> numReachables = new HashSet<>();
+        for(int i = 0; i < buttonOptions.size(); i++) {
+            Integer num = 0;
+            MicrowaveOperation operation1 = buttonOptions.get(i);
+            num = operation1.perform(num);
+            numReachables.add(num.longValue());
+            for(int j = 0; j < buttonOptions.size(); j++) {
+                MicrowaveOperation operation2 = buttonOptions.get(j);
+                Integer oldNum = num.intValue();
+                num = operation2.perform(num);
+                numReachables.add(num.longValue());
+                for(int k = 0; k < buttonOptions.size(); k++) {
+                    Integer oldNum2 = num.intValue();
+                    MicrowaveOperation operation3 = buttonOptions.get(k);
+                    num = operation3.perform(num);
+                    numReachables.add(num.longValue());
+                    num = oldNum2;
+                }
+                num = oldNum;
+            }
+        }
+        return numReachables;
     }
 
     @Override
