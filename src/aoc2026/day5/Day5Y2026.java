@@ -8,20 +8,26 @@ import java.util.List;
 
 public class Day5Y2026 {
     
-    private final List<String> buttonOptions;
+    private final List<MicrowaveOperation> buttonOptions;
 
-    public List<String> getButtonOptions() {
+    public List<MicrowaveOperation> getButtonOptions() {
         return this.buttonOptions;
     }
 
-    public Day5Y2026(List<String> buttonOptions) {
+    public Day5Y2026(List<MicrowaveOperation> buttonOptions) {
         this.buttonOptions = buttonOptions;
     }
 
     public static Day5Y2026 readDay5Data() {
-        List<String> buttonOptions = new ArrayList<>();
+        List<MicrowaveOperation> buttonOptions = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/TestDay5.txt"))) {
-            br.lines().forEach(buttonOptions::add);
+            br.lines().forEach(line->{
+                String[] operations = line.split(" ");
+                for(String operation : operations) {
+                     MicrowaveOperation microwaveOperation = MicrowaveOperation.getOperation(operation);
+                    buttonOptions.add(microwaveOperation);
+                }
+            });
         }catch(IOException e){
             e.printStackTrace();
         }
