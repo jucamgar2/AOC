@@ -24,7 +24,7 @@ public class Day5Y2026 {
             br.lines().forEach(line->{
                 String[] operations = line.split(" ");
                 for(String operation : operations) {
-                     MicrowaveOperation microwaveOperation = MicrowaveOperation.getOperation(operation);
+                    MicrowaveOperation microwaveOperation = MicrowaveOperation.getOperation(operation);
                     buttonOptions.add(microwaveOperation);
                 }
             });

@@ -1,7 +1,10 @@
 package aoc2026.day5;
 
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 import java.util.Set;
 
 import structure.BaseDay;
@@ -60,8 +63,32 @@ public class Day5Solution2026 extends BaseDay{
 
     @Override
     protected void part2Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part2Solution'");
+        System.out.println("Solución: " + getSumOfReachables((Day5Y2026) input));
+    }
+
+    private Long getSumOfReachables(Day5Y2026 input) {
+        return getReachables(input.getButtonOptions()).stream()
+                        .mapToLong(Long::longValue)
+                        .sum();   
+    }
+
+    private Collection<Long> getReachables(List<MicrowaveOperation> buttonOptions) {
+        Set<Long> visited = new HashSet<>();
+        Queue<Long> pending = new LinkedList<>();
+        pending.add(0l);
+        while(!pending.isEmpty()) {
+            long current = pending.poll();
+            if(!visited.add(current)) {
+                continue;
+            }
+            for(MicrowaveOperation button : buttonOptions) {
+                long next = button.perform((int) current);
+                if(next <= 9999 && !visited.contains(next)) {
+                    pending.add(next);
+                }
+            }
+        }
+        return visited;
     }
     
 }
