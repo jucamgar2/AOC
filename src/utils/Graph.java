@@ -1,6 +1,7 @@
 package utils;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -17,6 +18,10 @@ public class Graph {
 
     public Node addNode(String value) {
         return nodes.computeIfAbsent(value, Node::new);
+    }
+
+    public Collection<Node> getNodes() {
+        return this.nodes.values();
     }
 
     public List<String> getNodeLabels(){
@@ -204,6 +209,25 @@ public class Graph {
             }
         }
         return visited;
+    }
+
+    public Map<Node, Integer> calculateDistances(Node start) {
+        Map<Node, Integer> distances = new HashMap<>();
+        Queue<Node> queue = new LinkedList<>();
+        distances.put(start, 0);
+        queue.add(start);
+
+        while(!queue.isEmpty()) {
+            Node current = queue.poll();
+            for(Node neighbour : current.getNeighbours()) {
+                if(!distances.containsKey(neighbour)) {
+                    distances.put(neighbour, distances.get(current)+1);
+                    queue.add(neighbour);
+                }
+                
+            }
+        }
+        return distances;
     }
 
 }
