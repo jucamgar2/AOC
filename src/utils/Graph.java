@@ -216,15 +216,14 @@ public class Graph {
         Queue<Node> queue = new LinkedList<>();
         distances.put(start, 0);
         queue.add(start);
-
-        while(!queue.isEmpty()) {
+        while (!queue.isEmpty()) {
             Node current = queue.poll();
-            for(Node neighbour : current.getNeighbours()) {
-                if(!distances.containsKey(neighbour)) {
-                    distances.put(neighbour, distances.get(current)+1);
+            Set<Node> neighbours = new HashSet<>(current.getNeighbours());
+            for (Node neighbour : neighbours) {
+                if (!distances.containsKey(neighbour)) {
+                    distances.put(neighbour, distances.get(current) + 1);
                     queue.add(neighbour);
                 }
-                
             }
         }
         return distances;

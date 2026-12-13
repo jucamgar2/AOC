@@ -8,7 +8,7 @@ import utils.Graph;
 
 public class Day6Y2026 {
     
-    private Graph graph;
+    private final Graph graph;
 
     public Graph getGraph() {
         return this.graph;
@@ -20,7 +20,7 @@ public class Day6Y2026 {
 
     public static Day6Y2026 readDay6Data() {
         Graph graph = new Graph();
-        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/TestDay6.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/Day6Data.txt"))) {
             br.lines().forEach(line->{
                 String[] nodes = line.split("-");
                 String from = nodes[0].trim();
