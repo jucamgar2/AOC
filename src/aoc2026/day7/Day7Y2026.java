@@ -20,7 +20,7 @@ public class Day7Y2026 {
 
     public static Day7Y2026 readDay7Data(){
         Map<String, Location> citiesAndLocations = new HashMap<>();
-        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/TestDay7.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/Day7Data.txt"))) {
             br.lines().forEach(line->{
                 String[] cityAndLocation = line.split(" is ");
                 Location location = readLocation(cityAndLocation[1]);
