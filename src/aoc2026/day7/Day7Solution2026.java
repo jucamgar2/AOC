@@ -1,8 +1,11 @@
 package aoc2026.day7;
 
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import structure.BaseDay;
+import utils.Position;
 
 public class Day7Solution2026 extends BaseDay{
 
@@ -54,8 +57,69 @@ public class Day7Solution2026 extends BaseDay{
 
     @Override
     protected void part2Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part2Solution'");
+        System.out.println("Solución: " + findX((Day7Y2026) input));
+    }
+
+    private String findX(Day7Y2026 input) {
+        Map<String, Position> knownPositions = calculatePositions(input.getFullCitiesAndLocations());
+        Position x = knownPositions.getOrDefault("X", new Position(0, 0, "X"));
+        return x.getI() + "," + x.getJ();    
+    }
+
+    private Map<String, Position> calculatePositions(Map<String,List<Location>> fullCitiesAndLocations) {
+        Map<String, Position> knownPositions = new HashMap<>();
+        for(String city: fullCitiesAndLocations.keySet()) {
+            for(Location location: fullCitiesAndLocations.get(city)) {
+                if(location.type().equals("AT")) {
+                    knownPositions.put(city, new Position(location.x(), location.y(), city));
+                }
+            }
+        }
+        boolean hasChanges = true;
+        while(hasChanges){
+            hasChanges = false;
+            for(String city: fullCitiesAndLocations.keySet()) {
+                for(Location location: fullCitiesAndLocations.get(city)) {
+                    if(location.type().equals("FROM")) {
+                        String a = city;
+                        String b = location.cityA();
+                        Position posA = knownPositions.get(a);
+                        Position posB = knownPositions.get(b);
+                        if (posA != null && posB == null) {
+                            Position newPosition = new Position(posA.getI() - location.x(), posA.getJ() - location.y(), b);
+                            knownPositions.put(b, newPosition);
+                            hasChanges = true;
+                        } else if (posA == null && posB != null) {
+                            Position newPosition = new Position(posB.getI() + location.x(), posB.getJ() + location.y(), a);
+                            knownPositions.put(a, newPosition);
+                            hasChanges = true;
+                        }
+                    }
+                    if(location.type().equals("BETWEEN")) {
+                        String c = city;
+                        String a = location.cityA();
+                        String b = location.cityB();
+                        Position posC = knownPositions.get(c);
+                        Position posA = knownPositions.get(a);
+                        Position posB = knownPositions.get(b);
+                        if (posA != null && posB != null && posC == null) {
+                            Position newPosition = new Position((posA.getI() + posB.getI()) / 2, (posA.getJ() + posB.getJ()) / 2, c);
+                            knownPositions.put(c, newPosition);
+                            hasChanges = true;
+                        } else if (posA != null && posC != null && posB == null) {
+                            Position newPosition = new Position(2 * posC.getI() - posA.getI(), 2 * posC.getJ() - posA.getJ(), b);
+                            knownPositions.put(b, newPosition);
+                            hasChanges = true;
+                        } else if (posB != null && posC != null && posA == null) {
+                            Position newPosition = new Position(2 * posC.getI() - posB.getI(), 2 * posC.getJ() - posB.getJ(), a);
+                            knownPositions.put(a, newPosition);
+                            hasChanges = true;
+                        }
+                    }
+                }
+            }
+        }
+        return knownPositions;   
     }
     
 }
