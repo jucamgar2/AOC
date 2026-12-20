@@ -45,7 +45,7 @@ public class Day8Y2026 {
 
     public static Day8Y2026 readDay8Data() {
         Day8Y2026 input = new Day8Y2026(0, 0, "");
-        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/TestDay8.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/Day8Data.txt"))) {
             br.lines().forEach(line->{
                 if(line.contains("Password start: ")) {
                     line = line.replace("Password start: ", "");

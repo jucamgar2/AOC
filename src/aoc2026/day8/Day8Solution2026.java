@@ -20,8 +20,22 @@ public class Day8Solution2026 extends BaseDay{
 
     @Override
     protected void part1Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part1Solution'");
+        System.out.println("Solución: " + getPassword((Day8Y2026)input));
+    }
+
+    private String getPassword(Day8Y2026 input) {
+        Integer passwordStart = input.getPasswordStart();
+        Integer passwordLength = input.getPaswordLength();
+        String seed = input.getSeed();
+        StringBuilder generatedPassword = new StringBuilder(seed);
+        int steps = 0;
+        while(generatedPassword.length() < passwordLength + passwordStart) {
+            StringBuilder toAdd = new StringBuilder(generatedPassword.substring(steps, steps + steps +1));
+            generatedPassword.append(toAdd.reverse()); 
+            steps ++;
+        }
+        System.out.println(generatedPassword.toString());
+        return generatedPassword.substring(passwordStart - 1, passwordStart + passwordLength - 1);
     }
 
     @Override
