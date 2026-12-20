@@ -3,7 +3,6 @@ package aoc2026.day8;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
 
 public class Day8Y2026 {
 
@@ -45,7 +44,7 @@ public class Day8Y2026 {
 
     public static Day8Y2026 readDay8Data() {
         Day8Y2026 input = new Day8Y2026(0, 0, "");
-        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/Day8Data.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/TestDay8.txt"))) {
             br.lines().forEach(line->{
                 if(line.contains("Password start: ")) {
                     line = line.replace("Password start: ", "");
