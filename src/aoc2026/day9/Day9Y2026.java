@@ -15,6 +15,6 @@ public class Day9Y2026 {
     }
 
     public static Day9Y2026 readDay9Data() {
-        return new Day9Y2026(PositionBoard.readPositionBoard("inputs/2026/TestDay9.txt"));
+        return new Day9Y2026(PositionBoard.readPositionBoard("inputs/2026/Day9Data.txt"));
     }
 }
