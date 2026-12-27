@@ -5,12 +5,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.Queue;
-import java.util.Set;
 
 import structure.BaseDay;
 import utils.Position;
@@ -121,6 +120,141 @@ public class Day10Solution2026 extends BaseDay{
         System.out.println("Solución: " + getStepCostSameInstruction((Day10Y2026) input));
     }
 
-    
-    
+    private Long getStepCostSameInstruction(Day10Y2026 input) {
+        long result = 1;
+        for(PositionBoard pb: input.getAreas()) {
+            int minimum = solveBroadcast(pb);
+            result *= minimum;
+        }
+        return result;
+    }
+
+    private int solveBroadcast(PositionBoard area) {
+        int height = area.getMaxI() + 1;
+        int width = area.getMaxJ() + 1;
+        int size = height * width;
+        char[] board = new char[size];
+        List<Integer> robots = new ArrayList<>();
+        List<Integer> shelters = new ArrayList<>();
+        for (Position position : area.getPositions()) {
+            int id = position.getI() * width + position.getJ();
+            char value = position.getValue().charAt(0);
+            board[id] = value;
+            if (value == '@') {
+                robots.add(id);
+            } else if (value == 'S') {
+                shelters.add(id);
+            }
+        }
+        int[] initialPositions = robots.stream()
+                .mapToInt(Integer::intValue)
+                .toArray();
+        State initialState = new State(initialPositions);
+        int[] distances = distancesToShelter(board, width, height, shelters);
+        for (int position : initialState.positions) {
+            if (distances[position] == -1) {
+                throw new IllegalStateException("No hay ningún refugio alcanzable desde un robot");
+            }
+        }
+
+        PriorityQueue<Node> queue = new PriorityQueue<>(Comparator.comparingInt((Node n) -> n.score).thenComparingInt(n -> n.instructions)
+        );
+        Map<State, Integer> bestG = new HashMap<>();
+        int initialHeuristic = estimate(initialState, distances);
+        queue.add(new Node(initialState, 0, initialHeuristic));
+        bestG.put(initialState, 0);
+        while (!queue.isEmpty()) {
+            Node current = queue.poll();
+            State currentState = current.state;
+            int instructions = current.instructions;
+            if (instructions > bestG.getOrDefault(currentState, Integer.MAX_VALUE)) {
+                continue;
+            }
+            if (allRobotsInShelters(currentState, board)) {
+                return instructions;
+            }
+            for (int direction = 0; direction < 4; direction++) {
+                State nextState = applyInstruction(currentState, direction, board, width, height);
+                int nextInstructions = instructions + 1;
+                if (nextInstructions >= bestG.getOrDefault(nextState, Integer.MAX_VALUE)) {
+                    continue;
+                }
+                bestG.put(nextState, nextInstructions);
+                int heuristic = estimate(nextState, distances);
+                queue.add(new Node(nextState, nextInstructions, nextInstructions + heuristic));
+            }
+        }
+        throw new IllegalStateException("No existe una secuencia que coloque todos los robots en refugios");
+    }
+
+    private int[] distancesToShelter(char[] board, int width, int height, List<Integer> shelters) {
+        int[] distances = new int[board.length];
+        Arrays.fill(distances, -1);
+        Queue<Integer> queue = new ArrayDeque<>();
+        for (int shelter : shelters) {
+            distances[shelter] = 0;
+            queue.add(shelter);
+        }
+        while (!queue.isEmpty()) {
+            int current = queue.poll();
+            int i = current / width;
+            int j = current % width;
+            for (int[] direction : DIRECTIONS) {
+                int nextI = i + direction[0];
+                int nextJ = j + direction[1];
+                if (nextI < 0 || nextI >= height || nextJ < 0 || nextJ >= width) {
+                    continue;
+                }
+                int next = nextI * width + nextJ;
+                if (board[next] == '#' || board[next] == '\0' || distances[next] != -1) {
+                    continue;
+                }
+                distances[next] = distances[current] + 1;
+                queue.add(next);
+            }
+        }
+        return distances;
+    }
+
+    private int estimate(State state, int[] distances) {
+        int maxDistance = 0;
+        for (int position : state.positions) {
+            maxDistance = Math.max(maxDistance, distances[position]);
+        }
+        return maxDistance;
+    }
+
+    private State applyInstruction(State state, int direction, char[] board, int width, int height) {
+        int di = DIRECTIONS[direction][0];
+        int dj = DIRECTIONS[direction][1];
+        int[] newPositions = new int[state.positions.length];
+        for (int i = 0; i < state.positions.length; i++) {
+            int current = state.positions[i];
+            int row = current / width;
+            int col = current % width;
+            int nextRow = row + di;
+            int nextCol = col + dj;
+            if (nextRow < 0 || nextRow >= height || nextCol < 0 || nextCol >= width) {
+                newPositions[i] = current;
+                continue;
+            }
+            int next = nextRow * width + nextCol;
+            if (board[next] == '#') {
+                newPositions[i] = current;
+            } else {
+                newPositions[i] = next;
+            }
+        }
+        return new State(newPositions);
+    }
+
+    private boolean allRobotsInShelters(State state, char[] board) {
+        for (int position : state.positions) {
+            if (board[position] != 'S') {
+                return false;
+            }
+        }
+        return true;
+    }
+   
 }
