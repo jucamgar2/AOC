@@ -194,8 +194,6 @@ public class Day9Solution2026 extends BaseDay{
         costMap.put("7", 7);
         costMap.put("L", 11);
         costMap.put("J", 13);
-        System.out.println("Tablero reconstruido:");
-        System.out.println(pb);
         return calculateCost(pb, costMap);
     }
 
