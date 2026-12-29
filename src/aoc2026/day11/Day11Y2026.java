@@ -20,30 +20,30 @@ public class Day11Y2026 {
 
     public static Day11Y2026 readDay11Data() {
         List<AccOperation> operations = new ArrayList<>();
-         try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/TestDay11.txt"))) {
+         try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/Day11Data.txt"))) {
             br.lines().forEach(line->{
                 line = line.replace("acc = ", "");
                 String conditionType = null;
-                Integer conditionValue = null;
+                Long conditionValue = null;
                 String operationType = null;
-                Integer operationValue = null;
+                Long operationValue = null;
                 if(line.contains(" if ")) {
                     String condition = line.split(" if ")[1];
                     if(condition.contains(">")){
                         conditionType = ">";
-                        conditionValue = Integer.parseInt(line.split(" > ")[1].trim());
+                        conditionValue = Long.parseLong(line.split(" > ")[1].trim());
                     }else{
                         conditionType = "<";
-                        conditionValue = Integer.parseInt(line.split(" < ")[1].trim());
+                        conditionValue = Long.parseLong(line.split(" < ")[1].trim());
                     }
                     line = line.split(" if ")[0];
                 }
                 if(line.contains("+")){
                     operationType = "+";
-                    operationValue = Integer.parseInt(line.split(" \\+ ")[1]);
+                    operationValue = Long.parseLong(line.split(" \\+ ")[1]);
                 }else{
                     operationType = "-";
-                    operationValue = Integer.parseInt(line.split(" - ")[0]);
+                    operationValue = Long.parseLong(line.split(" - ")[0]);
                 }
                 AccOperation operation = new AccOperation(operationType, operationValue, conditionType, conditionValue);
                 operations.add(operation);
