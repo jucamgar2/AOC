@@ -1,5 +1,8 @@
 package aoc2026.day11;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import structure.BaseDay;
 
 public class Day11Solution2026 extends BaseDay{
@@ -32,8 +35,22 @@ public class Day11Solution2026 extends BaseDay{
 
     @Override
     protected void part2Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part2Solution'");
+        System.out.println("Solución: " + countIdsFor2026((Day11Y2026) input));
+    }
+
+    private Long countIdsFor2026(Day11Y2026 input) {
+        List<AccRange> possibleRanges = new ArrayList<>();
+        possibleRanges.add(new AccRange(2026L, 2026L));
+        List<AccOperation> operations = input.getOperations();
+        for (int i = operations.size() - 1; i >= 0; i--) {
+            List<AccRange> previousRanges = operations.get(i).getPreviousRanges(possibleRanges);
+            possibleRanges = AccRangeUtils.normalize(previousRanges);
+        }
+        long count = 0;
+        for (AccRange range : possibleRanges) {
+            count += range.max() - range.min() + 1;
+        }
+        return count;
     }
     
 }

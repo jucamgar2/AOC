@@ -20,7 +20,7 @@ public class Day11Y2026 {
 
     public static Day11Y2026 readDay11Data() {
         List<AccOperation> operations = new ArrayList<>();
-         try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/Day11Data.txt"))) {
+         try (BufferedReader br = new BufferedReader(new FileReader("inputs/2026/TestDay11.txt"))) {
             br.lines().forEach(line->{
                 line = line.replace("acc = ", "");
                 String conditionType = null;
