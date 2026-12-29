@@ -20,8 +20,14 @@ public class Day11Solution2026 extends BaseDay{
 
     @Override
     protected void part1Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part1Solution'");
+        System.out.println("Solución: " + getLocationId((Day11Y2026) input, 2026));
+    }
+
+    private long getLocationId(Day11Y2026 input, long acc) {
+        for(AccOperation operation: input.getOperations()) {
+            acc = operation.perform(acc);
+        }
+        return acc;
     }
 
     @Override
