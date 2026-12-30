@@ -65,6 +65,7 @@ import aoc2025.day9.Day9Solution2025;
 import aoc2026.day1.Day1Solution2026;
 import aoc2026.day10.Day10Solution2026;
 import aoc2026.day11.Day11Solution2026;
+import aoc2026.day12.Day12Solution2026;
 import aoc2026.day2.Day2Solution2026;
 import aoc2026.day3.Day3Solution2026;
 import aoc2026.day4.Day4Solution2026;
@@ -251,5 +252,7 @@ public class App {
         new Day10Solution2026().runDaySolution();
         System.out.println("--------------------------DAY11--------------------------");
         new Day11Solution2026().runDaySolution();
+        System.out.println("--------------------------DAY12--------------------------");
+        new Day12Solution2026().runDaySolution();
     }
 }
