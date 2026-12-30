@@ -29,8 +29,7 @@ public class Day12Solution2026 extends BaseDay{
 
     @Override
     protected void part2Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part2Solution'");
+        System.out.println("RETO CONSEGUIDO");
     }
 
 }
