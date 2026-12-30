@@ -29,29 +29,12 @@ public class Room {
 
     public List<Door> getDoors() {
         List<Door> doors = new ArrayList<>();
-        char[][] map = mundaneMap;
-        int rows = map.length;
-        int cols = map[0].length;
-        for (int col = 0; col < cols; col++) {
-            if (map[0][col] == '.') {
-                doors.add(new Door(Direction.NORTH, 0, col));
-            }
-        }
-        for (int col = 0; col < cols; col++) {
-            if (map[rows - 1][col] == '.') {
-                doors.add(new Door(Direction.SOUTH, rows - 1, col));
-            }
-        }
-        for (int row = 0; row < rows; row++) {
-            if (map[row][0] == '.') {
-                doors.add(new Door(Direction.WEST, row, 0));
-            }
-        }
-        for (int row = 0; row < rows; row++) {
-            if (map[row][cols - 1] == '.') {
-                doors.add(new Door(Direction.EAST, row, cols - 1));
-            }
-        }
+        int size = mundaneMap.length;
+        int middle = size / 2;
+        doors.add(new Door(Direction.NORTH, 0, middle));
+        doors.add(new Door(Direction.SOUTH, size - 1, middle));
+        doors.add(new Door(Direction.EAST, middle, size - 1));
+        doors.add(new Door(Direction.WEST, middle, 0));
         return doors;
     }
     

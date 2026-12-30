@@ -20,8 +20,11 @@ public class Day12Solution2026 extends BaseDay{
 
     @Override
     protected void part1Solution(Object input) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'part1Solution'");
+        System.out.println("Solución: " + getFewestSteps((Day12Y2026) input));
+    }
+
+    private long getFewestSteps(Day12Y2026 input) {
+        return RoomAnalyzer.calculateMinimumPath(input.getRooms());
     }
 
     @Override
